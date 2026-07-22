@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build The Sentence - Prepositions & School Objects</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Kids -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Mali:wght@600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti for Kids Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Fredoka', 'Mali', 'sans-serif'],
+                    },
+                    colors: {
+                        kidYellow: '#FEF08A',
+                        kidYellowBorder: '#EAB308',
+                        kidBlue: '#BAE6FD',
+                        kidBlueBorder: '#0284C7',
+                        kidGreen: '#BBF7D0',
+                        kidGreenBorder: '#16A34A',
+                        kidOrange: '#FFEDD5',
+                        kidOrangeBorder: '#EA580C',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Fredoka', 'Mali', sans-serif;
+            background: #E0F2FE;
+            background-image: 
+                radial-gradient(#38BDF8 1.5px, transparent 1.5px), 
+                radial-gradient(#38BDF8 1.5px, #E0F2FE 1.5px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            min-height: 100vh;
+            user-select: none;
+            overflow-x: hidden;
+        }
+
+        /* Laminated card tactile style */
+        .laminate-card {
+            background: #ffffff;
+            border-radius: 1.25rem;
+            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.15), 0 12px 20px -4px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+            cursor: pointer;
+            position: relative;
+            touch-action: manipulation;
+            border: 3px solid #cbd5e1;
+        }
+
+        .laminate-card:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 12px 0 rgba(0, 0, 0, 0.15), 0 16px 25px -4px rgba(0, 0, 0, 0.2);
+        }
+
+        .laminate-card:active {
+            transform: translateY(3px) scale(0.97);
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        /* Velcro Dot Texture */
+        .velcro-dot {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #f1f5f9 35%, #cbd5e1 100%);
+            border: 3px dashed #94a3b8;
+            box-shadow: inset 0 3px 6px rgba(0,0,0,0.18);
+        }
+
+        /* Card Drop Zones */
+        .drop-zone {
+            min-height: 165px;
+            border: 4px dashed rgba(255, 255, 255, 0.9);
+            border-radius: 1.25rem;
+            transition: all 0.2s ease;
+        }
+
+        .drop-zone.drag-over {
+            background-color: rgba(255, 255, 255, 0.45);
+            border-color: #2563eb;
+            transform: scale(1.02);
+        }
+
+        /* Custom Scrollbar for Card Deck */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 12px;
+            width: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 12px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 12px;
+            border: 2px solid #ffffff;
+        }
+
+        /* Kid Animations */
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.08); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .bounce-in {
+            animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        @keyframes pulseStar {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(10deg); }
+        }
+
+        .star-pulse {
+            animation: pulseStar 1.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-5 text-slate-800">
+
+    <div class="max-w-6xl mx-auto flex flex-col gap-4">
+        
+        <!-- TEACHER & CLASSROOM TOP HEADER -->
+        <header class="bg-white/95 backdrop-blur-md rounded-3xl p-3 sm:p-4 shadow-xl border-4 border-sky-300 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-400 text-amber-950 p-3 rounded-2xl shadow-md text-2xl sm:text-3xl star-pulse">
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-black tracking-wide text-slate-800 flex items-center gap-2">
+                        BUILD THE SENTENCE! 
+                        <span class="text-xs bg-amber-200 text-amber-900 px-3 py-1 rounded-full font-extrabold uppercase border-2 border-amber-400">
+                            Age 7 / Grade 1 & 2
+                        </span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-500 font-bold">Interactive Classroom Tool for Teacher Projection & Student Participation</p>
+                </div>
+            </div>
+
+            <!-- Classroom Dynamic Controls -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <!-- Class Reward Stars -->
+                <div class="flex items-center gap-2 bg-gradient-to-r from-amber-100 to-yellow-200 border-2 border-amber-400 px-4 py-2 rounded-2xl text-amber-950 font-black text-base shadow-sm">
+                    <i class="fa-solid fa-star text-amber-500 text-xl"></i>
+                    <span>Class Stars:</span>
+                    <span id="classScore" class="text-2xl text-amber-600 font-black">0</span>
+                </div>
+
+                <!-- Pick Random Student Button -->
+                <button onclick="pickRandomStudent()" class="px-4 py-2.5 bg-purple-500 hover:bg-purple-600 active:scale-95 text-white rounded-2xl text-sm font-black transition flex items-center gap-2 shadow-md border-b-4 border-purple-700">
+                    <i class="fa-solid fa-dice text-amber-300 text-lg"></i> Student Turn!
+                </button>
+
+                <!-- Free vs Quiz Mode -->
+                <button id="modeFreeBtn" onclick="switchMode('free')" class="px-4 py-2.5 rounded-2xl text-sm font-black transition flex items-center gap-2 bg-indigo-600 text-white shadow-md border-b-4 border-indigo-800">
+                    <i class="fa-solid fa-shapes"></i> Free Practice
+                </button>
+                <button id="modeQuizBtn" onclick="switchMode('quiz')" class="px-4 py-2.5 rounded-2xl text-sm font-black bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-2 border-2 border-slate-300">
+                    <i class="fa-solid fa-bullseye"></i> Group Challenge
+                </button>
+
+                <!-- Reset Board -->
+                <button onclick="resetBoard()" class="px-3.5 py-2.5 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded-2xl text-sm font-black transition border-2 border-rose-300" title="Clear Board">
+                    <i class="fa-solid fa-rotate-left text-base"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- STUDENT PARTICIPATION BANNER -->
+        <div id="studentTurnBanner" class="hidden bg-gradient-to-r from-purple-500 via-indigo-600 to-purple-600 text-white rounded-3xl p-3.5 shadow-lg border-4 border-purple-300 bounce-in flex items-center justify-between px-6">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-amber-400 rounded-2xl flex items-center justify-center text-purple-950 font-black text-2xl shadow-md border-2 border-amber-200">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                </div>
+                <div class="text-left">
+                    <span class="text-xs text-purple-200 font-extrabold uppercase tracking-wider">Oral Participation Turn</span>
+                    <h3 id="studentTurnName" class="text-2xl font-black text-amber-300 leading-none mt-0.5">Student #1!</h3>
+                </div>
+            </div>
+            <p class="text-sm font-bold text-purple-100 hidden md:block">
+                The student says the word or sentence, and the teacher taps the card.
+            </p>
+            <button onclick="closeStudentTurnBanner()" class="text-purple-200 hover:text-white text-2xl px-2">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </button>
+        </div>
+
+        <!-- QUIZ PROMPT (Hidden by default) -->
+        <div id="quizPromptContainer" class="hidden bg-amber-100 border-4 border-amber-300 rounded-3xl p-4 shadow-md text-center bounce-in">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="text-left">
+                    <span class="bg-amber-400 text-amber-950 font-black text-xs uppercase px-3 py-1 rounded-full border border-amber-500">
+                        🎯 GROUP CHALLENGE
+                    </span>
+                    <h2 id="quizGoalText" class="text-xl sm:text-2xl font-black text-amber-900 mt-1">
+                        Build: "The cat is under the desk."
+                    </h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="generateNewQuiz()" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-2xl text-sm shadow-md border-b-4 border-amber-700 transition">
+                        <i class="fa-solid fa-shuffle mr-1"></i> New Challenge
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN BLUE LAMINATED BOARD -->
+        <div class="bg-blue-600 p-3 sm:p-5 rounded-[2rem] shadow-2xl border-8 border-blue-700 relative">
+            
+            <!-- BOARD TITLE BANNER -->
+            <div class="bg-white rounded-2xl py-2 px-6 text-center border-4 border-blue-300 mb-4 shadow-md flex items-center justify-between">
+                <i class="fa-solid fa-star text-amber-400 text-3xl"></i>
+                <h2 class="text-2xl sm:text-3xl font-black tracking-wider text-slate-800 uppercase">
+                    BUILD THE SENTENCE
+                </h2>
+                <i class="fa-solid fa-star text-amber-400 text-3xl"></i>
+            </div>
+
+            <!-- 4 COLUMNS GRID -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                
+                <!-- 1. SUBJECT COLUMN (YELLOW) -->
+                <div class="bg-yellow-300 rounded-3xl p-2.5 border-4 border-yellow-400 flex flex-col shadow-md">
+                    <div class="bg-yellow-400/90 rounded-2xl px-3 py-2 text-center border-b-2 border-yellow-500 flex items-center justify-between mb-2">
+                        <div class="text-left">
+                            <h3 class="font-black text-yellow-950 text-lg uppercase tracking-wide">SUBJECT</h3>
+                            <p class="text-xs font-bold text-yellow-900/80">(Who?)</p>
+                        </div>
+                        <span class="text-2xl text-yellow-950"><i class="fa-solid fa-child"></i></span>
+                    </div>
+                    <div id="slot-subject" class="drop-zone flex-1 p-2 flex flex-col items-center justify-center relative bg-yellow-200/50 min-h-[140px]" data-category="subject">
+                        <div class="velcro-dot my-2"></div>
+                        <p class="text-yellow-800/70 font-black text-xs pointer-events-none uppercase tracking-wide text-center">Place Subject Here</p>
+                    </div>
+                    <!-- DIRECT CARDS TRAY FOR SUBJECT -->
+                    <div class="mt-2 bg-yellow-100/90 rounded-2xl p-2 border-2 border-yellow-400/80">
+                        <span class="text-[11px] font-black text-yellow-900 uppercase tracking-wide text-center mb-1.5 block flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-arrow-up text-amber-600 animate-bounce"></i> Choose Subject
+                        </span>
+                        <div id="deck-subject" class="grid grid-cols-2 gap-2 max-h-[220px] overflow-y-auto p-1 custom-scrollbar"></div>
+                    </div>
+                </div>
+
+                <!-- 2. VERB COLUMN (BLUE) -->
+                <div class="bg-sky-300 rounded-3xl p-2.5 border-4 border-sky-400 flex flex-col shadow-md">
+                    <div class="bg-sky-400/90 rounded-2xl px-3 py-2 text-center border-b-2 border-sky-500 flex items-center justify-between mb-2">
+                        <div class="text-left">
+                            <h3 class="font-black text-sky-950 text-lg uppercase tracking-wide">VERB</h3>
+                            <p class="text-xs font-bold text-sky-900/80">(Action)</p>
+                        </div>
+                        <span class="text-2xl text-sky-950"><i class="fa-solid fa-hand"></i></span>
+                    </div>
+                    <div id="slot-verb" class="drop-zone flex-1 p-2 flex flex-col items-center justify-center relative bg-sky-200/50 min-h-[140px]" data-category="verb">
+                        <div class="velcro-dot my-2"></div>
+                        <p class="text-sky-800/70 font-black text-xs pointer-events-none uppercase tracking-wide text-center">Place Verb Here</p>
+                    </div>
+                    <!-- DIRECT CARDS TRAY FOR VERB -->
+                    <div class="mt-2 bg-sky-100/90 rounded-2xl p-2 border-2 border-sky-400/80">
+                        <span class="text-[11px] font-black text-sky-900 uppercase tracking-wide text-center mb-1.5 block flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-arrow-up text-sky-600 animate-bounce"></i> Choose Verb
+                        </span>
+                        <div id="deck-verb" class="grid grid-cols-2 gap-2 max-h-[220px] overflow-y-auto p-1 custom-scrollbar"></div>
+                    </div>
+                </div>
+
+                <!-- 3. PREPOSITION COLUMN (GREEN) -->
+                <div class="bg-green-300 rounded-3xl p-2.5 border-4 border-green-400 flex flex-col shadow-md">
+                    <div class="bg-green-400/90 rounded-2xl px-3 py-2 text-center border-b-2 border-green-500 flex items-center justify-between mb-2">
+                        <div class="text-left">
+                            <h3 class="font-black text-green-950 text-lg uppercase tracking-wide">PREPOSITION</h3>
+                            <p class="text-xs font-bold text-green-900/80">(Where?)</p>
+                        </div>
+                        <span class="text-2xl text-green-950"><i class="fa-solid fa-box-open"></i></span>
+                    </div>
+                    <div id="slot-preposition" class="drop-zone flex-1 p-2 flex flex-col items-center justify-center relative bg-green-200/50 min-h-[140px]" data-category="preposition">
+                        <div class="velcro-dot my-2"></div>
+                        <p class="text-green-800/70 font-black text-xs pointer-events-none uppercase tracking-wide text-center">Place Preposition</p>
+                    </div>
+                    <!-- DIRECT CARDS TRAY FOR PREPOSITION -->
+                    <div class="mt-2 bg-green-100/90 rounded-2xl p-2 border-2 border-green-400/80">
+                        <span class="text-[11px] font-black text-green-900 uppercase tracking-wide text-center mb-1.5 block flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-arrow-up text-emerald-600 animate-bounce"></i> Choose Preposition
+                        </span>
+                        <div id="deck-preposition" class="grid grid-cols-2 gap-2 max-h-[220px] overflow-y-auto p-1 custom-scrollbar"></div>
+                    </div>
+                </div>
+
+                <!-- 4. OBJECT COLUMN (ORANGE) -->
+                <div class="bg-orange-300 rounded-3xl p-2.5 border-4 border-orange-400 flex flex-col shadow-md">
+                    <div class="bg-orange-400/90 rounded-2xl px-3 py-2 text-center border-b-2 border-orange-500 flex items-center justify-between mb-2">
+                        <div class="text-left">
+                            <h3 class="font-black text-orange-950 text-lg uppercase tracking-wide">OBJECT / PLACE</h3>
+                            <p class="text-xs font-bold text-orange-900/80">(What / Where?)</p>
+                        </div>
+                        <span class="text-2xl text-orange-950"><i class="fa-solid fa-chair"></i></span>
+                    </div>
+                    <div id="slot-object" class="drop-zone flex-1 p-2 flex flex-col items-center justify-center relative bg-orange-200/50 min-h-[140px]" data-category="object">
+                        <div class="velcro-dot my-2"></div>
+                        <p class="text-orange-800/70 font-black text-xs pointer-events-none uppercase tracking-wide text-center">Place Object Here</p>
+                    </div>
+                    <!-- DIRECT CARDS TRAY FOR OBJECT -->
+                    <div class="mt-2 bg-orange-100/90 rounded-2xl p-2 border-2 border-orange-400/80">
+                        <span class="text-[11px] font-black text-orange-900 uppercase tracking-wide text-center mb-1.5 block flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-arrow-up text-amber-600 animate-bounce"></i> Choose Object
+                        </span>
+                        <div id="deck-object" class="grid grid-cols-2 gap-2 max-h-[220px] overflow-y-auto p-1 custom-scrollbar"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BOARD BOTTOM ACTION BAR -->
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 bg-blue-900/70 p-3.5 rounded-2xl backdrop-blur-md border-2 border-blue-400">
+                <!-- Built Sentence Preview Display -->
+                <div class="flex-1 bg-white rounded-2xl px-4 py-3 border-4 border-amber-300 min-h-[56px] flex items-center shadow-inner">
+                    <span id="sentencePreviewText" class="text-xl sm:text-2xl font-black text-slate-800 tracking-wide">
+                        Tap or drag cards to build a sentence...
+                    </span>
+                </div>
+
+                <!-- Action buttons for Teacher -->
+                <div class="flex items-center gap-2">
+                    <button onclick="speakSentence()" class="px-5 py-3 bg-amber-400 hover:bg-amber-300 active:scale-95 text-amber-950 font-black rounded-2xl text-lg shadow-md border-b-4 border-amber-600 transition flex items-center gap-2">
+                        <i class="fa-solid fa-volume-high text-xl"></i> Listen
+                    </button>
+                    <button onclick="checkSentence()" class="px-6 py-3 bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-white font-black rounded-2xl text-lg shadow-md border-b-4 border-emerald-700 transition flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-xl"></i> Check
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISUAL SCENE PREVIEW FOR 7-YEAR-OLDS -->
+        <div id="sceneContainer" class="bg-white rounded-3xl p-4 sm:p-6 shadow-xl border-4 border-slate-200">
+            <div class="flex items-center justify-between mb-3 border-b-2 pb-3 border-slate-100 flex-wrap gap-2">
+                <div class="flex items-center gap-2">
+                    <div class="bg-indigo-100 text-indigo-600 p-2.5 rounded-2xl text-xl">
+                        <i class="fa-solid fa-image"></i>
+                    </div>
+                    <h3 class="font-black text-slate-800 text-xl">Sentence Illustration</h3>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <button id="toggleHideImageBtn" onclick="toggleHideImage()" class="px-3.5 py-2 rounded-2xl font-black text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-300 transition flex items-center gap-2">
+                        <i class="fa-solid fa-eye-slash text-slate-500"></i> Hide Picture (Guessing Game)
+                    </button>
+                    <span id="feedbackBadge" class="hidden px-4 py-1.5 rounded-full font-black text-sm tracking-wide bounce-in"></span>
+                </div>
+            </div>
+
+            <!-- Visual Scene Board -->
+            <div id="visualCanvas" class="w-full h-64 sm:h-72 bg-gradient-to-b from-sky-100 via-amber-50 to-emerald-100 rounded-3xl border-4 border-slate-200 relative overflow-hidden flex items-center justify-center">
+                <!-- Default Placeholder -->
+                <div id="canvasPlaceholder" class="text-center text-slate-400 p-4">
+                    <i class="fa-solid fa-wand-magic-sparkles text-5xl mb-2 text-indigo-300 animate-pulse"></i>
+                    <p class="font-black text-base text-slate-500">Build a complete sentence to watch the picture appear!</p>
+                </div>
+
+                <!-- Hidden Image Curtain for Class Guessing Game -->
+                <div id="imageCurtain" class="hidden absolute inset-0 bg-slate-900/90 backdrop-blur-md z-30 flex flex-col items-center justify-center text-white p-4 text-center">
+                    <i class="fa-solid fa-lock text-5xl text-amber-400 mb-2 star-pulse"></i>
+                    <h4 class="font-black text-2xl text-amber-300">Classroom Guessing Challenge!</h4>
+                    <p class="text-sm font-bold text-slate-200 max-w-md mt-1 mb-4">The teacher will reveal the drawing once students speak the full sentence in English.</p>
+                    <button onclick="revealImageCurtain()" class="px-5 py-2.5 bg-amber-400 text-amber-950 font-black rounded-2xl text-base hover:bg-amber-300 shadow-lg border-b-4 border-amber-600 transition flex items-center gap-2">
+                        <i class="fa-solid fa-eye"></i> Reveal Drawing to Students!
+                    </button>
+                </div>
+
+                <!-- Dynamic Scene Render Element -->
+                <div id="sceneElements" class="absolute inset-0 hidden pointer-events-none flex items-center justify-center p-4"></div>
+            </div>
+        </div>
+
+        <!-- CARDS TRAY / SELECTION BAG -->
+        <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-xl border-4 border-slate-200">
+            
+            <!-- Category Filter Tabs -->
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-4 border-b-2 pb-3 border-slate-100">
+                <h3 class="font-black text-slate-800 text-xl flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-indigo-500"></i> Available Cards
+                </h3>
+
+                <div class="flex gap-2 overflow-x-auto pb-1 max-w-full">
+                    <button onclick="filterCards('all')" class="category-tab px-4 py-2 rounded-2xl font-black text-xs bg-slate-800 text-white shadow-sm border-2 border-slate-800" data-tab="all">All</button>
+                    <button onclick="filterCards('subject')" class="category-tab px-4 py-2 rounded-2xl font-black text-xs bg-yellow-100 text-yellow-900 border-2 border-yellow-300 hover:bg-yellow-200" data-tab="subject">Subjects</button>
+                    <button onclick="filterCards('verb')" class="category-tab px-4 py-2 rounded-2xl font-black text-xs bg-sky-100 text-sky-900 border-2 border-sky-300 hover:bg-sky-200" data-tab="verb">Verbs</button>
+                    <button onclick="filterCards('preposition')" class="category-tab px-4 py-2 rounded-2xl font-black text-xs bg-green-100 text-green-900 border-2 border-green-300 hover:bg-green-200" data-tab="preposition">Prepositions</button>
+                    <button onclick="filterCards('object')" class="category-tab px-4 py-2 rounded-2xl font-black text-xs bg-orange-100 text-orange-900 border-2 border-orange-300 hover:bg-orange-200" data-tab="object">Objects & Animals</button>
+                </div>
+            </div>
+
+            <!-- Cards Deck Container -->
+            <div id="cardsDeck" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4 max-h-[460px] overflow-y-auto p-2 custom-scrollbar">
+                <!-- Cards dynamically generated by JS -->
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        /* ==================== AUDIO SYNTHESIZER FOR KIDS ==================== */
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'pop') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(400, now);
+                osc.frequency.exponentialRampToValueAtTime(800, now + 0.08);
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.08);
+                osc.start(now);
+                osc.stop(now + 0.08);
+            } else if (type === 'success') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, now); // C5
+                osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                osc.frequency.setValueAtTime(1046.50, now + 0.3); // C6
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.5);
+                osc.start(now);
+                osc.stop(now + 0.5);
+            } else if (type === 'error') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.setValueAtTime(180, now + 0.15);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            }
+        }
+
+        /* ==================== DATA DEFINITIONS ==================== */
+
+        // 1. SUBJECTS (He, She, They, The cat, The dog, The mouse)
+        const SUBJECTS = [
+            { id: 'he', text: 'He', category: 'subject', type: 'singular', svg: 'he', bg: 'bg-yellow-50 border-yellow-400 text-yellow-950' },
+            { id: 'she', text: 'She', category: 'subject', type: 'singular', svg: 'she', bg: 'bg-yellow-50 border-yellow-400 text-yellow-950' },
+            { id: 'they', text: 'They', category: 'subject', type: 'plural', svg: 'they', bg: 'bg-yellow-50 border-yellow-400 text-yellow-950' },
+            { id: 'the_cat', text: 'The cat', category: 'subject', type: 'singular', svg: 'cat', bg: 'bg-yellow-50 border-yellow-400 text-yellow-950' },
+            { id: 'the_dog', text: 'The dog', category: 'subject', type: 'singular', svg: 'dog', bg: 'bg-yellow-50 border-yellow-400 text-yellow-950' },
+            { id: 'the_mouse', text: 'The mouse', category: 'subject', type: 'singular', svg: 'mouse', bg: 'bg-yellow-50 border-yellow-400 text-yellow-950' }
+        ];
+
+        // 2. VERBS (is, are)
+        const VERBS = [
+            { id: 'is', text: 'is', category: 'verb', type: 'singular', svg: 'is', bg: 'bg-sky-50 border-sky-400 text-sky-950' },
+            { id: 'are', text: 'are', category: 'verb', type: 'plural', svg: 'are', bg: 'bg-sky-50 border-sky-400 text-sky-950' }
+        ];
+
+        // 3. PREPOSITIONS (in, on, under, between, in front of, behind, next to)
+        const PREPOSITIONS = [
+            { id: 'in', text: 'in', category: 'preposition', svg: 'prep_in', bg: 'bg-green-50 border-green-500 text-green-950' },
+            { id: 'on', text: 'on', category: 'preposition', svg: 'prep_on', bg: 'bg-green-50 border-green-500 text-green-950' },
+            { id: 'under', text: 'under', category: 'preposition', svg: 'prep_under', bg: 'bg-green-50 border-green-500 text-green-950' },
+            { id: 'between', text: 'between', category: 'preposition', svg: 'prep_between', bg: 'bg-green-50 border-green-500 text-green-950' },
+            { id: 'in_front_of', text: 'in front of', category: 'preposition', svg: 'prep_in_front_of', bg: 'bg-green-50 border-green-500 text-green-950' },
+            { id: 'behind', text: 'behind', category: 'preposition', svg: 'prep_behind', bg: 'bg-green-50 border-green-500 text-green-950' },
+            { id: 'next_to', text: 'next to', category: 'preposition', svg: 'prep_next_to', bg: 'bg-green-50 border-green-500 text-green-950' }
+        ];
+
+        // 4. OBJECTS & ANIMALS
+        const OBJECTS = [
+            { id: 'the_table', text: 'the table', category: 'object', svg: 'table', bg: 'bg-orange-50 border-orange-400 text-orange-950' },
+            { id: 'the_backpack', text: 'the backpack', category: 'object', svg: 'backpack', bg: 'bg-orange-50 border-orange-400 text-orange-950' },
+            { id: 'the_desk', text: 'the desk', category: 'object', svg: 'desk', bg: 'bg-orange-50 border-orange-400 text-orange-950' },
+            { id: 'the_notebook', text: 'the notebook', category: 'object', svg: 'notebook', bg: 'bg-orange-50 border-orange-400 text-orange-950' },
+            { id: 'the_books', text: 'the books', category: 'object', svg: 'books', bg: 'bg-orange-50 border-orange-400 text-orange-950' },
+            { id: 'the_pencil', text: 'the pencil', category: 'object', svg: 'pencil', bg: 'bg-orange-50 border-orange-400 text-orange-950' },
+            { id: 'the_chair', text: 'the chair', category: 'object', svg: 'chair', bg: 'bg-orange-50 border-orange-400 text-orange-950' },
+            { id: 'the_box', text: 'the box', category: 'object', svg: 'box', bg: 'bg-orange-50 border-orange-400 text-orange-950' },
+            { id: 'the_ruler', text: 'the ruler', category: 'object', svg: 'ruler', bg: 'bg-orange-50 border-orange-400 text-orange-950' },
+            { id: 'the_eraser', text: 'the eraser', category: 'object', svg: 'eraser', bg: 'bg-orange-50 border-orange-400 text-orange-950' },
+            { id: 'the_glue', text: 'the glue', category: 'object', svg: 'glue', bg: 'bg-orange-50 border-orange-400 text-orange-950' },
+            { id: 'the_scissors', text: 'the scissors', category: 'object', svg: 'scissors', bg: 'bg-orange-50 border-orange-400 text-orange-950' },
+            { id: 'the_marker', text: 'the marker', category: 'object', svg: 'marker', bg: 'bg-orange-50 border-orange-400 text-orange-950' },
+            { id: 'the_board', text: 'the board', category: 'object', svg: 'board', bg: 'bg-orange-50 border-orange-400 text-orange-950' },
+            { id: 'the_clock', text: 'the clock', category: 'object', svg: 'clock', bg: 'bg-orange-50 border-orange-400 text-orange-950' },
+            { id: 'the_computer', text: 'the computer', category: 'object', svg: 'computer', bg: 'bg-orange-50 border-orange-400 text-orange-950' },
+            { id: 'the_crayon', text: 'the crayon', category: 'object', svg: 'crayon', bg: 'bg-orange-50 border-orange-400 text-orange-950' },
+            { id: 'obj_cat', text: 'the cat', category: 'object', svg: 'cat', bg: 'bg-orange-50 border-orange-400 text-orange-950' },
+            { id: 'obj_dog', text: 'the dog', category: 'object', svg: 'dog', bg: 'bg-orange-50 border-orange-400 text-orange-950' },
+            { id: 'obj_mouse', text: 'the mouse', category: 'object', svg: 'mouse', bg: 'bg-orange-50 border-orange-400 text-orange-950' }
+        ];
+
+        const ALL_CARDS = [...SUBJECTS, ...VERBS, ...PREPOSITIONS, ...OBJECTS];
+
+        // App state
+        let boardState = {
+            subject: null,
+            verb: null,
+            preposition: null,
+            object: null
+        };
+
+        let currentMode = 'free'; // 'free' or 'quiz'
+        let currentQuizTarget = null;
+        let activeTab = 'all';
+        let classPoints = 0;
+        let isImageHidden = false;
+        let studentCounter = 1;
+
+        /* ==================== SVG GENERATORS FOR 7-YEAR-OLDS ==================== */
+        function getSVGGraphic(key) {
+            switch(key) {
+                // SUBJECTS & ANIMALS
+                case 'he':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <circle cx="50" cy="35" r="22" fill="#FDE047" stroke="#334155" stroke-width="4"/>
+                        <circle cx="42" cy="32" r="3" fill="#1E293B"/>
+                        <circle cx="58" cy="32" r="3" fill="#1E293B"/>
+                        <path d="M 42 43 Q 50 50 58 43" stroke="#1E293B" stroke-width="3" fill="none"/>
+                        <path d="M 30 25 Q 50 10 70 25" fill="#B45309"/>
+                        <path d="M 50 57 L 50 85 M 50 65 L 32 75 M 50 65 L 68 75" stroke="#0284C7" stroke-width="7" stroke-linecap="round"/>
+                    </svg>`;
+                case 'she':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <path d="M 22 40 Q 50 5 78 40" fill="#EC4899"/>
+                        <circle cx="50" cy="35" r="20" fill="#FED7AA" stroke="#334155" stroke-width="4"/>
+                        <circle cx="43" cy="32" r="3" fill="#1E293B"/>
+                        <circle cx="57" cy="32" r="3" fill="#1E293B"/>
+                        <path d="M 43 43 Q 50 49 57 43" stroke="#1E293B" stroke-width="3" fill="none"/>
+                        <polygon points="50,55 30,85 70,85" fill="#F43F5E" stroke="#9F1239" stroke-width="3"/>
+                    </svg>`;
+                case 'they':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <circle cx="35" cy="38" r="16" fill="#FDE047" stroke="#334155" stroke-width="3"/>
+                        <path d="M 35 54 L 35 80" stroke="#0284C7" stroke-width="6"/>
+                        <circle cx="65" cy="38" r="16" fill="#FED7AA" stroke="#334155" stroke-width="3"/>
+                        <polygon points="65,54 50,80 80,80" fill="#F43F5E"/>
+                    </svg>`;
+                case 'cat':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <polygon points="25,25 38,45 15,45" fill="#F97316" stroke="#9A3412" stroke-width="3"/>
+                        <polygon points="75,25 85,45 62,45" fill="#F97316" stroke="#9A3412" stroke-width="3"/>
+                        <circle cx="50" cy="55" r="28" fill="#F97316" stroke="#9A3412" stroke-width="4"/>
+                        <circle cx="38" cy="50" r="4" fill="#1E293B"/>
+                        <circle cx="62" cy="50" r="4" fill="#1E293B"/>
+                        <polygon points="50,60 45,55 55,55" fill="#FDA4AF"/>
+                        <path d="M 42 66 Q 50 72 58 66" stroke="#1E293B" stroke-width="3" fill="none"/>
+                        <line x1="20" y1="55" x2="35" y2="57" stroke="#1E293B" stroke-width="3"/>
+                        <line x1="20" y1="63" x2="35" y2="61" stroke="#1E293B" stroke-width="3"/>
+                        <line x1="80" y1="55" x2="65" y2="57" stroke="#1E293B" stroke-width="3"/>
+                        <line x1="80" y1="63" x2="65" y2="61" stroke="#1E293B" stroke-width="3"/>
+                    </svg>`;
+                case 'dog':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <ellipse cx="22" cy="45" rx="12" ry="22" fill="#B45309" stroke="#78350F" stroke-width="3" transform="rotate(15 22 45)"/>
+                        <ellipse cx="78" cy="45" rx="12" ry="22" fill="#B45309" stroke="#78350F" stroke-width="3" transform="rotate(-15 78 45)"/>
+                        <circle cx="50" cy="52" r="28" fill="#F59E0B" stroke="#78350F" stroke-width="4"/>
+                        <circle cx="38" cy="45" r="4" fill="#1E293B"/>
+                        <circle cx="62" cy="45" r="4" fill="#1E293B"/>
+                        <ellipse cx="50" cy="58" rx="10" ry="7" fill="#B45309"/>
+                        <ellipse cx="50" cy="56" rx="6" ry="4" fill="#1E293B"/>
+                        <path d="M 44 63 Q 50 68 56 63" stroke="#1E293B" stroke-width="3" fill="none"/>
+                    </svg>`;
+                case 'mouse':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <circle cx="28" cy="30" r="16" fill="#94A3B8" stroke="#475569" stroke-width="3"/>
+                        <circle cx="28" cy="30" r="9" fill="#F472B6"/>
+                        <circle cx="72" cy="30" r="16" fill="#94A3B8" stroke="#475569" stroke-width="3"/>
+                        <circle cx="72" cy="30" r="9" fill="#F472B6"/>
+                        <ellipse cx="50" cy="58" rx="26" ry="22" fill="#94A3B8" stroke="#475569" stroke-width="4"/>
+                        <circle cx="40" cy="52" r="4" fill="#1E293B"/>
+                        <circle cx="60" cy="52" r="4" fill="#1E293B"/>
+                        <circle cx="50" cy="62" r="5" fill="#F472B6"/>
+                        <line x1="15" y1="60" x2="32" y2="62" stroke="#475569" stroke-width="2"/>
+                        <line x1="85" y1="60" x2="68" y2="62" stroke="#475569" stroke-width="2"/>
+                    </svg>`;
+
+                // VERBS
+                case 'is':
+                    return `<div class="w-12 h-12 bg-sky-400 text-white font-black rounded-xl flex items-center justify-center text-xl shadow border-2 border-sky-600">1</div>`;
+                case 'are':
+                    return `<div class="w-12 h-12 bg-sky-500 text-white font-black rounded-xl flex items-center justify-center text-lg shadow border-2 border-sky-700">1+</div>`;
+
+                // PREPOSITIONS DIAGRAMS
+                case 'prep_in':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <rect x="25" y="40" width="50" height="45" fill="#D97706" rx="6" stroke="#78350F" stroke-width="4"/>
+                        <circle cx="50" cy="45" r="14" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>
+                        <rect x="20" y="35" width="60" height="12" fill="#F59E0B" rx="3" stroke="#78350F" stroke-width="3"/>
+                    </svg>`;
+                case 'prep_on':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <circle cx="50" cy="24" r="14" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>
+                        <rect x="25" y="42" width="50" height="45" fill="#D97706" rx="6" stroke="#78350F" stroke-width="4"/>
+                        <rect x="20" y="38" width="60" height="10" fill="#F59E0B" rx="3" stroke="#78350F" stroke-width="3"/>
+                    </svg>`;
+                case 'prep_under':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <rect x="25" y="20" width="50" height="42" fill="#D97706" rx="6" stroke="#78350F" stroke-width="4"/>
+                        <rect x="20" y="16" width="60" height="10" fill="#F59E0B" rx="3" stroke="#78350F" stroke-width="3"/>
+                        <circle cx="50" cy="78" r="14" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>
+                    </svg>`;
+                case 'prep_between':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <rect x="10" y="30" width="28" height="45" fill="#D97706" rx="4" stroke="#78350F" stroke-width="3"/>
+                        <circle cx="50" cy="52" r="12" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>
+                        <rect x="62" y="30" width="28" height="45" fill="#D97706" rx="4" stroke="#78350F" stroke-width="3"/>
+                    </svg>`;
+                case 'prep_in_front_of':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <rect x="30" y="18" width="45" height="40" fill="#D97706" rx="5" opacity="0.6" stroke="#78350F" stroke-width="3"/>
+                        <circle cx="45" cy="65" r="16" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>
+                    </svg>`;
+                case 'prep_behind':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <circle cx="55" cy="32" r="14" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>
+                        <rect x="20" y="40" width="55" height="45" fill="#D97706" rx="5" stroke="#78350F" stroke-width="4"/>
+                    </svg>`;
+                case 'prep_next_to':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <circle cx="28" cy="52" r="14" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>
+                        <rect x="50" y="30" width="40" height="45" fill="#D97706" rx="5" stroke="#78350F" stroke-width="3"/>
+                    </svg>`;
+
+                // OBJECTS
+                case 'table':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <rect x="15" y="30" width="70" height="14" fill="#B45309" rx="3" stroke="#451A03" stroke-width="3"/>
+                        <rect x="22" y="44" width="10" height="42" fill="#92400E" stroke="#451A03" stroke-width="3"/>
+                        <rect x="68" y="44" width="10" height="42" fill="#92400E" stroke="#451A03" stroke-width="3"/>
+                    </svg>`;
+                case 'backpack':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <path d="M 35 25 Q 50 10 65 25" stroke="#1E3A8A" stroke-width="5" fill="none"/>
+                        <rect x="25" y="25" width="50" height="60" fill="#3B82F6" rx="12" stroke="#1E3A8A" stroke-width="4"/>
+                        <rect x="35" y="50" width="30" height="25" fill="#60A5FA" rx="6" stroke="#1E3A8A" stroke-width="3"/>
+                    </svg>`;
+                case 'desk':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <rect x="10" y="25" width="80" height="12" fill="#D97706" rx="2" stroke="#78350F" stroke-width="3"/>
+                        <rect x="55" y="37" width="30" height="45" fill="#F59E0B" stroke="#78350F" stroke-width="3"/>
+                        <circle cx="70" cy="50" r="3" fill="#78350F"/>
+                        <rect x="15" y="37" width="8" height="48" fill="#B45309" stroke="#78350F" stroke-width="3"/>
+                    </svg>`;
+                case 'notebook':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <rect x="25" y="15" width="55" height="70" fill="#EC4899" rx="6" stroke="#831843" stroke-width="4"/>
+                        <line x1="25" y1="25" x2="15" y2="25" stroke="#475569" stroke-width="4"/>
+                        <line x1="25" y1="45" x2="15" y2="45" stroke="#475569" stroke-width="4"/>
+                        <line x1="25" y1="65" x2="15" y2="65" stroke="#475569" stroke-width="4"/>
+                        <rect x="40" y="35" width="25" height="30" fill="#FFF" rx="3"/>
+                    </svg>`;
+                case 'books':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <rect x="20" y="65" width="60" height="16" fill="#EF4444" rx="3" stroke="#7F1D1D" stroke-width="3"/>
+                        <rect x="25" y="47" width="52" height="16" fill="#10B981" rx="3" stroke="#064E3B" stroke-width="3"/>
+                        <rect x="22" y="29" width="56" height="16" fill="#3B82F6" rx="3" stroke="#1E3A8A" stroke-width="3"/>
+                    </svg>`;
+                case 'pencil':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <polygon points="15,85 25,50 40,65" fill="#FDE047" stroke="#78350F" stroke-width="2"/>
+                        <polygon points="15,85 18,78 22,82" fill="#1E293B"/>
+                        <rect x="30" y="20" width="50" height="22" fill="#EAB308" stroke="#78350F" stroke-width="3" transform="rotate(-45 30 20)"/>
+                        <rect x="70" y="-20" width="16" height="22" fill="#F43F5E" stroke="#78350F" stroke-width="3" transform="rotate(-45 30 20)"/>
+                    </svg>`;
+                case 'chair':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <rect x="25" y="15" width="50" height="30" fill="#D97706" rx="4" stroke="#78350F" stroke-width="3"/>
+                        <rect x="20" y="45" width="60" height="12" fill="#B45309" rx="3" stroke="#78350F" stroke-width="3"/>
+                        <rect x="25" y="57" width="8" height="32" fill="#78350F"/>
+                        <rect x="67" y="57" width="8" height="32" fill="#78350F"/>
+                    </svg>`;
+                case 'box':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <rect x="20" y="35" width="60" height="50" fill="#D97706" rx="6" stroke="#78350F" stroke-width="4"/>
+                        <path d="M 15 35 L 50 18 L 85 35 Z" fill="#F59E0B" stroke="#78350F" stroke-width="3"/>
+                        <line x1="50" y1="35" x2="50" y2="85" stroke="#78350F" stroke-width="3"/>
+                    </svg>`;
+                case 'ruler':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <rect x="10" y="38" width="80" height="24" fill="#FACC15" rx="4" stroke="#A16207" stroke-width="3"/>
+                        <line x1="20" y1="38" x2="20" y2="48" stroke="#A16207" stroke-width="3"/>
+                        <line x1="30" y1="38" x2="30" y2="44" stroke="#A16207" stroke-width="2"/>
+                        <line x1="40" y1="38" x2="40" y2="48" stroke="#A16207" stroke-width="3"/>
+                        <line x1="50" y1="38" x2="50" y2="44" stroke="#A16207" stroke-width="2"/>
+                        <line x1="60" y1="38" x2="60" y2="48" stroke="#A16207" stroke-width="3"/>
+                        <line x1="70" y1="38" x2="70" y2="44" stroke="#A16207" stroke-width="2"/>
+                        <line x1="80" y1="38" x2="80" y2="48" stroke="#A16207" stroke-width="3"/>
+                    </svg>`;
+                case 'eraser':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <polygon points="20,40 60,20 85,50 45,70" fill="#F472B6" stroke="#9D174D" stroke-width="3"/>
+                        <polygon points="45,70 85,50 75,65 35,85" fill="#E2E8F0" stroke="#475569" stroke-width="3"/>
+                    </svg>`;
+                case 'glue':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <polygon points="42,15 58,15 54,30 46,30" fill="#EF4444" stroke="#7F1D1D" stroke-width="2"/>
+                        <rect x="35" y="30" width="30" height="55" fill="#F8FAFC" rx="6" stroke="#0284C7" stroke-width="4"/>
+                        <rect x="38" y="45" width="24" height="25" fill="#38BDF8" rx="3"/>
+                    </svg>`;
+                case 'scissors':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <circle cx="30" cy="75" r="12" fill="none" stroke="#2563EB" stroke-width="5"/>
+                        <circle cx="70" cy="75" r="12" fill="none" stroke="#2563EB" stroke-width="5"/>
+                        <polygon points="35,65 75,20 68,15 28,60" fill="#94A3B8" stroke="#475569" stroke-width="2"/>
+                        <polygon points="65,65 25,20 32,15 72,60" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+                        <circle cx="50" cy="45" r="4" fill="#1E293B"/>
+                    </svg>`;
+                case 'marker':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <rect x="40" y="15" width="20" height="25" fill="#A855F7" rx="3" stroke="#581C87" stroke-width="3"/>
+                        <rect x="38" y="40" width="24" height="48" fill="#E9D5FF" rx="4" stroke="#581C87" stroke-width="3"/>
+                        <rect x="38" y="72" width="24" height="12" fill="#A855F7"/>
+                    </svg>`;
+                case 'board':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <rect x="10" y="20" width="80" height="55" fill="#047857" rx="4" stroke="#78350F" stroke-width="5"/>
+                        <rect x="15" y="25" width="70" height="45" fill="#065F46"/>
+                        <rect x="35" y="75" width="30" height="6" fill="#D97706" rx="2"/>
+                    </svg>`;
+                case 'clock':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="38" fill="#FFFFFF" stroke="#0284C7" stroke-width="5"/>
+                        <circle cx="50" cy="50" r="4" fill="#0284C7"/>
+                        <line x1="50" y1="50" x2="50" y2="24" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="50" y1="50" x2="68" y2="50" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+                    </svg>`;
+                case 'computer':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <rect x="18" y="20" width="64" height="46" fill="#334155" rx="6" stroke="#0F172A" stroke-width="3"/>
+                        <rect x="23" y="25" width="54" height="36" fill="#38BDF8"/>
+                        <rect x="42" y="66" width="16" height="12" fill="#64748B"/>
+                        <rect x="25" y="78" width="50" height="8" fill="#94A3B8" rx="2" stroke="#475569" stroke-width="2"/>
+                    </svg>`;
+                case 'crayon':
+                    return `<svg class="w-12 h-12" viewBox="0 0 100 100">
+                        <polygon points="50,12 35,30 65,30" fill="#22C55E" stroke="#15803D" stroke-width="2"/>
+                        <rect x="35" y="30" width="30" height="58" fill="#4ADE80" stroke="#15803D" stroke-width="3"/>
+                        <rect x="35" y="45" width="30" height="28" fill="#16A34A"/>
+                    </svg>`;
+                default:
+                    return `<i class="fa-solid fa-shapes text-3xl"></i>`;
+            }
+        }
+
+        /* ==================== CARD & DECK RENDERING ==================== */
+        function createCardElement(card) {
+            const el = document.createElement('div');
+            el.className = `laminate-card p-2 sm:p-2.5 flex flex-col items-center justify-center text-center select-none ${card.bg}`;
+            el.setAttribute('draggable', 'true');
+            el.dataset.id = card.id;
+
+            el.innerHTML = `
+                <div class="pointer-events-none mb-1">
+                    ${getSVGGraphic(card.svg)}
+                </div>
+                <span class="font-black text-xs sm:text-sm tracking-wide capitalize pointer-events-none text-slate-800">
+                    ${card.text}
+                </span>
+            `;
+
+            // Drag events
+            el.addEventListener('dragstart', (e) => {
+                playSound('pop');
+                e.dataTransfer.setData('text/plain', card.id);
+            });
+
+            // Tap/Click event (For touch screens or teacher clicking)
+            el.addEventListener('click', () => {
+                playSound('pop');
+                autoPlaceCard(card);
+            });
+
+            return el;
+        }
+
+        function renderDeck() {
+            const categories = ['subject', 'verb', 'preposition', 'object'];
+
+            categories.forEach(cat => {
+                const deckEl = document.getElementById(`deck-${cat}`);
+                if (!deckEl) return;
+                deckEl.innerHTML = '';
+
+                const categoryCards = ALL_CARDS.filter(card => card.category === cat);
+
+                categoryCards.forEach(card => {
+                    // Check if card is already on the board
+                    const isPlaced = Object.values(boardState).some(item => item && item.id === card.id);
+                    if (!isPlaced) {
+                        deckEl.appendChild(createCardElement(card));
+                    }
+                });
+            });
+        }
+
+        function filterCards(category) {
+            // Unused in unified column layout
+        }
+
+        function autoPlaceCard(card) {
+            boardState[card.category] = card;
+            renderSlot(card.category);
+            renderDeck();
+            updateSentencePreview();
+            renderVisualScene();
+        }
+
+        function renderSlot(category) {
+            const slot = document.getElementById(`slot-${category}`);
+            const card = boardState[category];
+
+            if (card) {
+                slot.innerHTML = `
+                    <div class="laminate-card w-full p-2.5 flex flex-col items-center justify-center text-center bg-white border-2 border-slate-300 shadow-md bounce-in" onclick="removeCardFromSlot('${category}')">
+                        <div class="pointer-events-none mb-1">
+                            ${getSVGGraphic(card.svg)}
+                        </div>
+                        <span class="font-black text-base text-slate-800 capitalize">${card.text}</span>
+                        <span class="text-[10px] font-bold text-rose-500 mt-1"><i class="fa-solid fa-xmark"></i> Remove</span>
+                    </div>
+                `;
+            } else {
+                const categoryNames = {
+                    subject: 'Subject',
+                    verb: 'Verb',
+                    preposition: 'Preposition',
+                    object: 'Object'
+                };
+                slot.innerHTML = `
+                    <div class="velcro-dot my-2"></div>
+                    <p class="text-slate-500 font-black text-xs pointer-events-none uppercase tracking-wide text-center">Place ${categoryNames[category]}</p>
+                `;
+            }
+        }
+
+        function removeCardFromSlot(category) {
+            playSound('pop');
+            boardState[category] = null;
+            renderSlot(category);
+            renderDeck();
+            updateSentencePreview();
+            renderVisualScene();
+        }
+
+        // Setup Drop Zones
+        ['subject', 'verb', 'preposition', 'object'].forEach(cat => {
+            const zone = document.getElementById(`slot-${cat}`);
+
+            zone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                zone.classList.add('drag-over');
+            });
+
+            zone.addEventListener('dragleave', () => {
+                zone.classList.remove('drag-over');
+            });
+
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                zone.classList.remove('drag-over');
+                const cardId = e.dataTransfer.getData('text/plain');
+                const card = ALL_CARDS.find(c => c.id === cardId);
+
+                if (card && card.category === cat) {
+                    playSound('pop');
+                    boardState[cat] = card;
+                    renderSlot(cat);
+                    renderDeck();
+                    updateSentencePreview();
+                    renderVisualScene();
+                } else {
+                    playSound('error');
+                }
+            });
+        });
+
+        function updateSentencePreview() {
+            const { subject, verb, preposition, object } = boardState;
+            const preview = document.getElementById('sentencePreviewText');
+
+            if (subject || verb || preposition || object) {
+                const sText = subject ? subject.text : '___';
+                const vText = verb ? verb.text : '___';
+                const pText = preposition ? preposition.text : '___';
+                const oText = object ? object.text : '___';
+
+                // Capitalize first letter
+                const fullStr = `${sText} ${vText} ${pText} ${oText}.`;
+                preview.innerText = fullStr.charAt(0).toUpperCase() + fullStr.slice(1);
+            } else {
+                preview.innerText = 'Tap or drag cards to build a sentence...';
+            }
+        }
+
+        /* ==================== SPEECH SYNTHESIS FOR KIDS ==================== */
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.8; // Slower speed for 7yo kids to repeat easily!
+                utterance.pitch = 1.1; // Friendly pitch
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function speakSentence() {
+            const { subject, verb, preposition, object } = boardState;
+            if (!subject && !verb && !preposition && !object) {
+                speakText("Please place cards on the board.");
+                return;
+            }
+            const sText = subject ? subject.text : '';
+            const vText = verb ? verb.text : '';
+            const pText = preposition ? preposition.text : '';
+            const oText = object ? object.text : '';
+
+            speakText(`${sText} ${vText} ${pText} ${oText}`);
+        }
+
+        /* ==================== GRAMMAR CHECKER & CLASSROOM GAME ==================== */
+        function checkSentence() {
+            const { subject, verb, preposition, object } = boardState;
+
+            if (!subject || !verb || !preposition || !object) {
+                playSound('error');
+                showFeedback("Missing cards! Please fill all 4 slots.", "warning");
+                return;
+            }
+
+            // Subject-Verb agreement rule for 7yo English grammar
+            const isSingular = (subject.id === 'he' || subject.id === 'she' || subject.id === 'the_cat' || subject.id === 'the_dog' || subject.id === 'the_mouse');
+            const isPlural = (subject.id === 'they');
+
+            if (isSingular && verb.id !== 'is') {
+                playSound('error');
+                showFeedback(`Remember! "${subject.text}" uses "is" (e.g. ${subject.text} is...)`, "error");
+                speakText(`${subject.text} goes with is.`);
+                return;
+            }
+
+            if (isPlural && verb.id !== 'are') {
+                playSound('error');
+                showFeedback(`Remember! "They" uses "are" (e.g. They are...)`, "error");
+                speakText("They goes with are.");
+                return;
+            }
+
+            // Check against Quiz Target if active
+            if (currentMode === 'quiz' && currentQuizTarget) {
+                const isMatch = (
+                    subject.id === currentQuizTarget.subject.id &&
+                    verb.id === currentQuizTarget.verb.id &&
+                    preposition.id === currentQuizTarget.preposition.id &&
+                    object.id === currentQuizTarget.object.id
+                );
+
+                if (isMatch) {
+                    triggerCelebration();
+                    showFeedback("🎉 AWESOME! You completed the group challenge!", "success");
+                    addClassPoint();
+                    revealImageCurtain();
+                    speakSentence();
+                } else {
+                    playSound('error');
+                    showFeedback("Grammar is correct, but check the target challenge sentence!", "warning");
+                }
+                return;
+            }
+
+            // Free Mode Success
+            triggerCelebration();
+            showFeedback("🌟 GREAT SENTENCE! Perfect English Grammar!", "success");
+            addClassPoint();
+            revealImageCurtain();
+            speakSentence();
+        }
+
+        function triggerCelebration() {
+            playSound('success');
+            confetti({
+                particleCount: 80,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+
+        function showFeedback(msg, type) {
+            const badge = document.getElementById('feedbackBadge');
+            badge.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-amber-100', 'text-amber-900', 'bg-rose-100', 'text-rose-900');
+
+            if (type === 'success') {
+                badge.classList.add('bg-emerald-100', 'text-emerald-900');
+            } else if (type === 'warning') {
+                badge.classList.add('bg-amber-100', 'text-amber-900');
+            } else {
+                badge.classList.add('bg-rose-100', 'text-rose-900');
+            }
+
+            badge.innerText = msg;
+        }
+
+        /* ==================== VISUAL SCENE GENERATOR ==================== */
+        function renderVisualScene() {
+            const placeholder = document.getElementById('canvasPlaceholder');
+            const elementsContainer = document.getElementById('sceneElements');
+
+            const { subject, preposition, object } = boardState;
+
+            if (!subject || !preposition || !object) {
+                placeholder.classList.remove('hidden');
+                elementsContainer.classList.add('hidden');
+                elementsContainer.innerHTML = '';
+                return;
+            }
+
+            placeholder.classList.add('hidden');
+            elementsContainer.classList.remove('hidden');
+            elementsContainer.innerHTML = '';
+
+            const subjSVG = getSVGGraphic(subject.svg);
+            const objSVG = getSVGGraphic(object.svg);
+
+            let sceneLayout = '';
+
+            switch(preposition.id) {
+                case 'on':
+                    sceneLayout = `
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="z-20 transform -mb-3 bounce-in">${subjSVG}</div>
+                            <div class="z-10">${objSVG}</div>
+                        </div>
+                    `;
+                    break;
+                case 'under':
+                    sceneLayout = `
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="z-20">${objSVG}</div>
+                            <div class="z-10 transform -mt-4 scale-90 bounce-in">${subjSVG}</div>
+                        </div>
+                    `;
+                    break;
+                case 'in':
+                    sceneLayout = `
+                        <div class="relative flex items-center justify-center">
+                            <div class="z-10">${objSVG}</div>
+                            <div class="absolute z-20 transform scale-75 top-3 bounce-in">${subjSVG}</div>
+                        </div>
+                    `;
+                    break;
+                case 'between':
+                    sceneLayout = `
+                        <div class="flex items-center justify-center gap-6">
+                            <div class="z-10">${objSVG}</div>
+                            <div class="z-20 bounce-in">${subjSVG}</div>
+                            <div class="z-10">${objSVG}</div>
+                        </div>
+                    `;
+                    break;
+                case 'in_front_of':
+                    sceneLayout = `
+                        <div class="relative flex items-center justify-center">
+                            <div class="z-10 opacity-60 scale-90">${objSVG}</div>
+                            <div class="z-20 transform scale-110 -ml-8 mt-6 bounce-in">${subjSVG}</div>
+                        </div>
+                    `;
+                    break;
+                case 'behind':
+                    sceneLayout = `
+                        <div class="relative flex items-center justify-center">
+                            <div class="z-10 transform scale-90 -mr-6 -mt-4 bounce-in">${subjSVG}</div>
+                            <div class="z-20">${objSVG}</div>
+                        </div>
+                    `;
+                    break;
+                case 'next_to':
+                    sceneLayout = `
+                        <div class="flex items-center justify-center gap-8">
+                            <div class="z-20 bounce-in">${subjSVG}</div>
+                            <div class="z-20">${objSVG}</div>
+                        </div>
+                    `;
+                    break;
+            }
+
+            elementsContainer.innerHTML = `
+                <div class="bg-white/80 backdrop-blur-sm p-4 rounded-3xl border-4 border-indigo-200 shadow-lg flex items-center justify-center min-w-[280px]">
+                    ${sceneLayout}
+                </div>
+            `;
+        }
+
+        /* ==================== TEACHER CLASSROOM TOOLS ==================== */
+        function pickRandomStudent() {
+            playSound('pop');
+            const banner = document.getElementById('studentTurnBanner');
+            const nameEl = document.getElementById('studentTurnName');
+            
+            banner.classList.remove('hidden');
+            nameEl.innerText = `Student #${studentCounter}'s Turn!`;
+            studentCounter++;
+
+            speakText("Student turn! Say the sentence out loud.");
+        }
+
+        function closeStudentTurnBanner() {
+            document.getElementById('studentTurnBanner').classList.add('hidden');
+        }
+
+        function toggleHideImage() {
+            playSound('pop');
+            isImageHidden = !isImageHidden;
+            const btn = document.getElementById('toggleHideImageBtn');
+            const curtain = document.getElementById('imageCurtain');
+
+            if (isImageHidden) {
+                btn.className = "px-3.5 py-2 rounded-2xl font-black text-xs bg-amber-500 text-white shadow border-2 border-amber-600 transition flex items-center gap-2";
+                btn.innerHTML = `<i class="fa-solid fa-eye"></i> Picture Hidden (Active)`;
+                curtain.classList.remove('hidden');
+            } else {
+                btn.className = "px-3.5 py-2 rounded-2xl font-black text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-300 transition flex items-center gap-2";
+                btn.innerHTML = `<i class="fa-solid fa-eye-slash text-slate-500"></i> Hide Picture (Guessing Game)`;
+                curtain.classList.add('hidden');
+            }
+        }
+
+        function revealImageCurtain() {
+            playSound('pop');
+            isImageHidden = false;
+            const btn = document.getElementById('toggleHideImageBtn');
+            const curtain = document.getElementById('imageCurtain');
+            btn.className = "px-3.5 py-2 rounded-2xl font-black text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-300 transition flex items-center gap-2";
+            btn.innerHTML = `<i class="fa-solid fa-eye-slash text-slate-500"></i> Hide Picture (Guessing Game)`;
+            curtain.classList.add('hidden');
+        }
+
+        function addClassPoint() {
+            classPoints++;
+            document.getElementById('classScore').innerText = classPoints;
+        }
+
+        function switchMode(mode) {
+            playSound('pop');
+            currentMode = mode;
+            const freeBtn = document.getElementById('modeFreeBtn');
+            const quizBtn = document.getElementById('modeQuizBtn');
+            const promptBox = document.getElementById('quizPromptContainer');
+
+            if (mode === 'quiz') {
+                freeBtn.className = "px-4 py-2.5 rounded-2xl text-sm font-black bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-2 border-2 border-slate-300";
+                quizBtn.className = "px-4 py-2.5 rounded-2xl text-sm font-black transition flex items-center gap-2 bg-indigo-600 text-white shadow-md border-b-4 border-indigo-800";
+                promptBox.classList.remove('hidden');
+                generateNewQuiz();
+            } else {
+                freeBtn.className = "px-4 py-2.5 rounded-2xl text-sm font-black transition flex items-center gap-2 bg-indigo-600 text-white shadow-md border-b-4 border-indigo-800";
+                quizBtn.className = "px-4 py-2.5 rounded-2xl text-sm font-black bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-2 border-2 border-slate-300";
+                promptBox.classList.add('hidden');
+            }
+            resetBoard();
+        }
+
+        function generateNewQuiz() {
+            const randomSubject = SUBJECTS[Math.floor(Math.random() * SUBJECTS.length)];
+            const correctVerb = (randomSubject.id === 'they') ? VERBS.find(v => v.id === 'are') : VERBS.find(v => v.id === 'is');
+            const randomPrep = PREPOSITIONS[Math.floor(Math.random() * PREPOSITIONS.length)];
+            const randomObj = OBJECTS[Math.floor(Math.random() * OBJECTS.length)];
+
+            currentQuizTarget = {
+                subject: randomSubject,
+                verb: correctVerb,
+                preposition: randomPrep,
+                object: randomObj
+            };
+
+            const goalText = `${randomSubject.text} ${correctVerb.text} ${randomPrep.text} ${randomObj.text}.`;
+            document.getElementById('quizGoalText').innerText = `Build: "${goalText}"`;
+            speakText(`Build sentence: ${goalText}`);
+        }
+
+        function resetBoard() {
+            playSound('pop');
+            boardState = {
+                subject: null,
+                verb: null,
+                preposition: null,
+                object: null
+            };
+            ['subject', 'verb', 'preposition', 'object'].forEach(renderSlot);
+            renderDeck();
+            updateSentencePreview();
+            renderVisualScene();
+            document.getElementById('feedbackBadge').classList.add('hidden');
+        }
+
+        // Initialize App on Load
+        window.onload = function() {
+            renderDeck();
+        };
+    </script>
+</body>
+</html>
